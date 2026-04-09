@@ -1,0 +1,241 @@
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap');
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --bg:#0f1923;--bg2:#1a2634;--bg3:#243040;--bg4:#2d3e52;
+  --accent:#00d4aa;--accent2:#00b894;--gold:#f0b90b;
+  --red:#e74c3c;--green:#2ecc71;--blue:#3498db;
+  --text:#e8f4f8;--text2:#8fa8bc;--text3:#56789a;
+  --border:rgba(255,255,255,0.07);
+  --radius:10px;--radius-lg:16px;
+  --sidebar:220px;--topbar:52px;
+}
+
+html,body{height:100%;background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;font-size:14px;overflow:hidden}
+
+/* ── SCREENS ── */
+.screen{display:none;height:100vh}
+.screen.active{display:flex}
+
+/* ── AUTH ── */
+#auth-screen{align-items:center;justify-content:center;background:var(--bg)}
+.auth-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 30% 50%,rgba(0,212,170,0.08) 0%,transparent 60%);pointer-events:none}
+.auth-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-lg);padding:36px 40px;width:380px;max-width:95vw;position:relative;z-index:1;text-align:center}
+.auth-logo{font-family:'Rajdhani',sans-serif;font-size:40px;font-weight:700;color:var(--accent);letter-spacing:4px;margin-bottom:4px}
+.auth-card h1{font-family:'Rajdhani',sans-serif;font-size:26px;font-weight:700;color:var(--text);letter-spacing:2px;margin-bottom:2px}
+.auth-sub{font-size:12px;color:var(--text3);letter-spacing:2px;text-transform:uppercase;margin-bottom:24px}
+.auth-tabs{display:flex;background:var(--bg3);border-radius:8px;padding:3px;margin-bottom:20px}
+.tab-btn{flex:1;padding:8px;border:none;background:transparent;color:var(--text2);font-family:'Inter',sans-serif;font-size:13px;font-weight:500;border-radius:6px;cursor:pointer;transition:all .2s}
+.tab-btn.active{background:var(--accent);color:#000}
+input[type=text],input[type=email],input[type=password],input[type=number],select{
+  width:100%;padding:11px 14px;background:var(--bg3);border:1px solid var(--border);border-radius:8px;
+  color:var(--text);font-family:'Inter',sans-serif;font-size:13px;outline:none;transition:border-color .2s;margin-bottom:10px;display:block
+}
+input:focus,select:focus{border-color:var(--accent)}
+input::placeholder{color:var(--text3)}
+.btn-primary{width:100%;padding:12px;background:var(--accent);color:#000;border:none;border-radius:8px;font-family:'Inter',sans-serif;font-size:14px;font-weight:600;cursor:pointer;transition:opacity .2s;margin-top:4px}
+.btn-primary:hover{opacity:.88}
+.btn-primary:disabled{opacity:.4;cursor:not-allowed}
+.auth-err{color:var(--red);font-size:12px;margin-top:10px;min-height:16px}
+.auth-note{font-size:11px;color:var(--accent);margin-top:12px}
+.hidden{display:none!important}
+
+/* ── APP LAYOUT ── */
+#app-screen{flex-direction:row}
+
+/* ── SIDEBAR ── */
+.sidebar{width:var(--sidebar);background:var(--bg2);border-right:1px solid var(--border);display:flex;flex-direction:column;padding:12px 8px;flex-shrink:0;overflow-y:auto;z-index:10}
+.logo-sidebar{font-family:'Rajdhani',sans-serif;font-size:28px;font-weight:700;color:var(--accent);letter-spacing:3px;text-align:center;padding:8px 0 16px}
+.nav-section-label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--text3);padding:8px 10px 4px}
+.nav-item{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:8px;color:var(--text2);cursor:pointer;text-decoration:none;transition:all .15s;font-size:13px;font-weight:500}
+.nav-item:hover{background:var(--bg3);color:var(--text)}
+.nav-item.active{background:rgba(0,212,170,0.12);color:var(--accent)}
+.nav-icon{font-size:15px;width:20px;text-align:center}
+.sidebar-bottom{margin-top:auto;border-top:1px solid var(--border);padding-top:8px}
+.logout-btn{color:var(--text3)}
+.logout-btn:hover{color:var(--red);background:rgba(231,76,60,0.08)}
+
+/* ── TOPBAR ── */
+.topbar{position:fixed;top:0;left:var(--sidebar);right:0;height:var(--topbar);background:var(--bg2);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 20px;z-index:9}
+.topbar-left{display:flex;align-items:center;gap:12px}
+.menu-btn{display:none;background:none;border:none;color:var(--text2);font-size:20px;cursor:pointer;padding:4px 8px}
+.page-title{font-family:'Rajdhani',sans-serif;font-size:18px;font-weight:600;color:var(--text);letter-spacing:1px}
+.topbar-right{display:flex;align-items:center;gap:16px}
+.balance-display{display:flex;flex-direction:column;align-items:flex-end}
+.balance-label{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:1px}
+.balance-val{font-size:15px;font-weight:600;color:var(--accent);font-family:'Rajdhani',sans-serif}
+.username-display{font-size:13px;color:var(--text2);font-weight:500}
+
+/* ── MAIN CONTENT ── */
+.main-content{flex:1;margin-top:var(--topbar);margin-left:var(--sidebar);overflow-y:auto;padding:20px;height:calc(100vh - var(--topbar))}
+.page{display:none}
+.page.active{display:block}
+
+/* ── LOBBY ── */
+.lobby-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin-bottom:28px}
+.game-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-lg);padding:20px;cursor:pointer;transition:all .2s;position:relative;overflow:hidden}
+.game-card:hover{border-color:var(--accent);transform:translateY(-2px);background:var(--bg3)}
+.game-card-icon{font-size:28px;margin-bottom:8px}
+.game-card-name{font-family:'Rajdhani',sans-serif;font-size:18px;font-weight:700;color:var(--text);margin-bottom:2px}
+.game-card-desc{font-size:11px;color:var(--text3)}
+.game-card-badge{position:absolute;top:12px;right:12px;font-size:9px;font-weight:700;letter-spacing:1px;padding:2px 7px;border-radius:20px;background:var(--bg4);color:var(--text3)}
+.game-card-badge.live{background:rgba(0,212,170,0.15);color:var(--accent)}
+.leaderboard-section h2{font-family:'Rajdhani',sans-serif;font-size:18px;font-weight:600;margin-bottom:12px;color:var(--text)}
+.lb-row{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:var(--bg2);border-radius:8px;margin-bottom:4px;border:1px solid var(--border)}
+.lb-rank{font-size:12px;color:var(--text3);width:24px}
+.lb-name{flex:1;font-size:13px;font-weight:500}
+.lb-bal{font-size:13px;color:var(--accent);font-weight:600}
+
+/* ── GAME COMMON ── */
+.game-layout{display:grid;grid-template-columns:280px 1fr;gap:16px;align-items:start;max-width:1100px}
+.bet-panel{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-lg);padding:16px}
+.bet-panel h3{font-family:'Rajdhani',sans-serif;font-size:16px;font-weight:600;margin-bottom:14px;color:var(--text)}
+.field-label{font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px}
+.field-row{margin-bottom:12px}
+.amount-row{display:flex;gap:6px}
+.amount-row input{flex:1;margin-bottom:0}
+.half-btn,.double-btn{padding:11px 10px;background:var(--bg3);border:1px solid var(--border);border-radius:8px;color:var(--text2);font-size:12px;cursor:pointer;transition:all .15s;white-space:nowrap}
+.half-btn:hover,.double-btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn-bet{width:100%;padding:13px;background:var(--accent);color:#000;border:none;border-radius:8px;font-family:'Rajdhani',sans-serif;font-size:16px;font-weight:700;cursor:pointer;transition:opacity .2s;letter-spacing:1px;margin-top:6px}
+.btn-bet:hover:not(:disabled){opacity:.88}
+.btn-bet:disabled{opacity:.35;cursor:not-allowed}
+.btn-bet.cashout{background:var(--gold);color:#000}
+.btn-bet.danger{background:var(--red);color:#fff}
+.result-banner{padding:12px 16px;border-radius:8px;text-align:center;font-family:'Rajdhani',sans-serif;font-size:16px;font-weight:600;margin-top:10px;letter-spacing:1px}
+.result-banner.win{background:rgba(46,204,113,0.15);color:var(--green);border:1px solid rgba(46,204,113,0.3)}
+.result-banner.lose{background:rgba(231,76,60,0.12);color:var(--red);border:1px solid rgba(231,76,60,0.2)}
+.result-banner.push{background:rgba(52,152,219,0.12);color:var(--blue);border:1px solid rgba(52,152,219,0.2)}
+.stat-row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border);font-size:13px}
+.stat-row:last-child{border-bottom:none}
+.stat-label{color:var(--text2)}
+.stat-val{font-weight:600;color:var(--text)}
+
+/* ── BLACKJACK ── */
+.bj-table{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-lg);padding:16px}
+.dealer-area,.player-area{margin-bottom:12px}
+.area-label{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--text3);margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.score-pill{background:var(--bg4);color:var(--text);font-size:12px;font-weight:600;padding:1px 8px;border-radius:12px}
+.cards-row{display:flex;flex-wrap:wrap;gap:5px;min-height:64px}
+.card{width:44px;height:62px;background:#fff;border-radius:6px;border:1px solid #ddd;display:flex;flex-direction:column;justify-content:space-between;padding:3px 4px;font-size:13px;font-weight:700;box-shadow:0 2px 6px rgba(0,0,0,0.4);animation:cardIn .25s ease-out;flex-shrink:0}
+@keyframes cardIn{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:none}}
+.card.red{color:#c0392b}.card.black{color:#111}
+.card-top,.card-bot{font-size:11px;line-height:1}
+.card-mid{font-size:18px;text-align:center}
+.card-bot{transform:rotate(180deg);align-self:flex-end}
+.card-hidden{background:repeating-linear-gradient(135deg,#1a3564,#1a3564 5px,#1e4080 5px,#1e4080 10px)}
+.bj-players{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px;margin-top:12px}
+.bj-player{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:8px 10px;position:relative;transition:border-color .3s}
+.bj-player.active{border-color:var(--accent);box-shadow:0 0 12px rgba(0,212,170,0.2)}
+.bj-player.win{border-color:var(--green)}.bj-player.bust{border-color:var(--red);opacity:.7}
+.bj-player.blackjack{border-color:var(--gold)}
+.bj-player-name{font-size:11px;font-weight:600;color:var(--accent);margin-bottom:4px;display:flex;justify-content:space-between}
+.bj-player-info{font-size:10px;color:var(--text3);margin-bottom:6px}
+.bj-status{position:absolute;top:-8px;left:50%;transform:translateX(-50%);font-size:9px;font-weight:700;padding:2px 8px;border-radius:10px;white-space:nowrap;letter-spacing:1px}
+.s-playing{background:var(--accent);color:#000}
+.s-win{background:var(--green);color:#fff}
+.s-bust{background:var(--red);color:#fff}
+.s-blackjack{background:var(--gold);color:#000}
+.s-lose{background:var(--bg4);color:var(--text2)}
+.s-push{background:var(--blue);color:#fff}
+.bj-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.bj-btn{flex:1;min-width:60px;padding:8px 4px;border:1px solid var(--border);background:var(--bg4);color:var(--text);border-radius:6px;font-size:12px;font-weight:600;cursor:pointer;transition:all .15s}
+.bj-btn:hover:not(:disabled){border-color:var(--accent);color:var(--accent)}
+.bj-btn:disabled{opacity:.3;cursor:not-allowed}
+.bj-btn.hit{border-color:rgba(46,204,113,0.3)}
+.bj-btn.stand{border-color:rgba(52,152,219,0.3)}
+.bj-btn.double{border-color:rgba(240,185,11,0.3)}
+.bj-btn.split{border-color:rgba(231,76,60,0.3)}
+.bj-msg{background:var(--bg4);border-radius:8px;padding:8px 12px;text-align:center;font-family:'Rajdhani',sans-serif;font-size:14px;color:var(--accent);margin:8px 0;min-height:34px}
+.chip-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.chip{width:40px;height:40px;border-radius:50%;border:3px dashed rgba(255,255,255,0.3);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#fff;cursor:pointer;transition:transform .1s;user-select:none}
+.chip:hover{transform:scale(1.1)}
+.chip:active{transform:scale(.93)}
+.c5{background:#27ae60}.c10{background:#2980b9}.c25{background:#8e44ad}.c50{background:#c0392b}.c100{background:#2c3e50}
+.bet-timer{height:3px;background:var(--accent);border-radius:2px;transition:width 1s linear;margin-bottom:8px}
+
+/* ── ROULETTE ── */
+.rl-wheel-wrap{display:flex;justify-content:center;margin-bottom:16px}
+.rl-num{display:inline-block;width:32px;height:32px;border-radius:50%;line-height:32px;text-align:center;font-size:11px;font-weight:600;cursor:pointer;margin:2px;transition:all .15s}
+.rl-num.red-n{background:var(--red);color:#fff}.rl-num.black-n{background:#222;color:#fff;border:1px solid #444}.rl-num.green-n{background:#27ae60;color:#fff}
+.rl-num:hover{transform:scale(1.15)}
+.rl-num.selected{outline:2px solid var(--gold);outline-offset:2px}
+.rl-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;margin-bottom:10px}
+.rl-outside{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:10px}
+.rl-bet-btn{padding:7px 10px;background:var(--bg3);border:1px solid var(--border);border-radius:6px;color:var(--text2);font-size:11px;font-weight:600;cursor:pointer;transition:all .15s}
+.rl-bet-btn:hover{border-color:var(--accent);color:var(--accent)}
+.rl-bet-btn.sel{background:rgba(0,212,170,0.1);border-color:var(--accent);color:var(--accent)}
+.rl-history{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:10px}
+.rl-hist-ball{width:26px;height:26px;border-radius:50%;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.rl-spinning{font-family:'Rajdhani',sans-serif;font-size:32px;font-weight:700;text-align:center;padding:20px;color:var(--accent);letter-spacing:4px}
+.rl-result-num{font-family:'Rajdhani',sans-serif;font-size:60px;font-weight:700;text-align:center;padding:8px 0}
+.rl-my-bets{font-size:11px;color:var(--text3)}
+
+/* ── MINES ── */
+.mines-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;max-width:340px;margin:0 auto}
+.mine-cell{height:58px;background:var(--bg3);border:1px solid var(--border);border-radius:8px;cursor:pointer;font-size:22px;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.mine-cell:hover:not(.revealed):not(.disabled){border-color:var(--accent);background:var(--bg4)}
+.mine-cell.revealed.safe{background:rgba(46,204,113,0.15);border-color:rgba(46,204,113,0.4);color:var(--green)}
+.mine-cell.revealed.mine{background:rgba(231,76,60,0.2);border-color:var(--red);animation:explode .3s ease}
+.mine-cell.show-mine{background:rgba(231,76,60,0.1);border-color:rgba(231,76,60,0.3)}
+.mine-cell.disabled{cursor:default;opacity:.7}
+@keyframes explode{0%{transform:scale(1)}50%{transform:scale(1.2)}100%{transform:scale(1)}}
+.mines-mult{font-family:'Rajdhani',sans-serif;font-size:28px;font-weight:700;color:var(--accent);text-align:center;margin:10px 0;letter-spacing:2px}
+
+/* ── SLOTS ── */
+.slots-display{display:flex;gap:10px;justify-content:center;margin:20px 0}
+.slot-reel{width:80px;height:90px;background:var(--bg3);border:1px solid var(--border);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:38px;overflow:hidden;position:relative}
+.slot-reel.spinning{animation:spinBlur .1s linear infinite}
+@keyframes spinBlur{0%{transform:translateY(-4px)}50%{transform:translateY(4px)}100%{transform:translateY(-4px)}}
+.slots-label{font-family:'Rajdhani',sans-serif;font-size:20px;font-weight:700;text-align:center;color:var(--gold);min-height:30px;letter-spacing:2px}
+
+/* ── PLINKO ── */
+.plinko-canvas-wrap{display:flex;justify-content:center}
+canvas#plinko-canvas{border-radius:10px}
+.plinko-mult-row{display:flex;gap:3px;justify-content:center;flex-wrap:wrap;margin-top:6px}
+.pk-mult{padding:3px 6px;border-radius:4px;font-size:10px;font-weight:700;background:var(--bg3)}
+
+/* ── DICE ── */
+.dice-display{font-family:'Rajdhani',sans-serif;font-size:72px;font-weight:700;text-align:center;padding:20px 0;color:var(--text)}
+.dice-slider-wrap{margin:10px 0}
+.dice-range{width:100%;margin:8px 0}
+.dice-labels{display:flex;justify-content:space-between;font-size:10px;color:var(--text3)}
+.dice-bar{height:8px;border-radius:4px;background:var(--bg4);position:relative;margin:4px 0;overflow:hidden}
+.dice-bar-fill{height:100%;border-radius:4px;background:var(--accent);transition:width .2s}
+.dice-info-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px}
+.dice-info-box{background:var(--bg3);border-radius:8px;padding:8px;text-align:center}
+.dice-info-box .label{font-size:10px;color:var(--text3);margin-bottom:2px}
+.dice-info-box .val{font-family:'Rajdhani',sans-serif;font-size:18px;font-weight:700;color:var(--accent)}
+
+/* ── PROFILE ── */
+.profile-grid{display:grid;grid-template-columns:300px 1fr;gap:16px;align-items:start}
+.profile-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-lg);padding:20px}
+.profile-avatar{width:64px;height:64px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;font-family:'Rajdhani',sans-serif;font-size:28px;font-weight:700;color:#000;margin-bottom:12px}
+.profile-username{font-family:'Rajdhani',sans-serif;font-size:22px;font-weight:700;margin-bottom:4px}
+.profile-email{font-size:12px;color:var(--text3);margin-bottom:16px}
+.tx-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);font-size:12px}
+.tx-row:last-child{border-bottom:none}
+.tx-game{font-weight:500}.tx-date{color:var(--text3)}
+.tx-profit{font-weight:600}.tx-profit.pos{color:var(--green)}.tx-profit.neg{color:var(--red)}
+
+/* ── RESPONSIVE ── */
+@media(max-width:768px){
+  :root{--sidebar:0px}
+  .sidebar{position:fixed;left:-220px;width:220px;height:100%;transition:left .3s;z-index:100}
+  .sidebar.open{left:0}
+  .topbar{left:0}
+  .main-content{margin-left:0}
+  .menu-btn{display:block}
+  .game-layout{grid-template-columns:1fr}
+  .profile-grid{grid-template-columns:1fr}
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--bg4);border-radius:2px}
+
+/* ── UTILS ── */
+.mt8{margin-top:8px}.mt12{margin-top:12px}.mt16{margin-top:16px}
+.green{color:var(--green)}.red{color:var(--red)}.gold{color:var(--gold)}.accent{color:var(--accent)}
+.text2{color:var(--text2)}.text3{color:var(--text3)}
+.flex{display:flex}.gap8{gap:8px}.items-center{align-items:center}.justify-between{justify-content:space-between}

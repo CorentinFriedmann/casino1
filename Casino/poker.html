@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Texas Hold'em Premium</title>
+    <style>
+        :root {
+            --bg-base: #0f212e;
+            --bg-panel: #1a2c38;
+            --bg-panel-light: #213743;
+            --accent-blue: #007bff;
+            --accent-hover: #0056b3;
+            --accent-green: #00e701;
+            --text-main: #ffffff;
+            --text-muted: #b1b8cd;
+            --card-bg: #ffffff;
+            --danger: #e74c3c;
+            --warning: #f1c40f;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-base);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            max-width: 900px;
+            background-color: var(--bg-panel);
+            padding: 15px 30px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            box-sizing: border-box;
+        }
+
+        .title { font-size: 24px; font-weight: 800; letter-spacing: 2px; }
+        .title span { color: var(--accent-blue); }
+        .balance { font-size: 20px; font-weight: bold; background: var(--bg-base); padding: 8px 15px; border-radius: 6px; }
+        .balance span { color: var(--accent-green); }
+
+        .game-area {
+            width: 100%;
+            max-width: 900px;
+            background-color: var(--bg-panel);
+            border-radius: 12px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+            box-sizing: border-box;
+        }
+
+        .info-bar {
+            background: var(--bg-panel-light);
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .pot-display {
+            font-size: 22px;
+            color: var(--warning);
+            margin: 20px 0;
+            padding: 10px;
+            background: rgba(0,0,0,0.3);
+            border-radius: 8px;
+            display: inline-block;
+        }
+
+        .table-section {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .cards {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            min-height: 115px;
+        }
+
+        .community-area {
+            padding: 20px;
+            background: var(--bg-panel-light);
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .score-display {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+
+        /* Cartes */
+        .card {
+            width: 80px;
+            height: 115px;
+            background-color: var(--card-bg);
+            border-radius: 6px;
+            box-shadow: -4px 4px 10px rgba(0,0,0,0.4);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 8px;
+            box-sizing: border-box;
+            font-size: 20px;
+            font-weight: bold;
+            transition: transform 0.2s;
+        }
+
+        .card.red { color: var(--danger); }
+        .card.black { color: #111; }
+        .card.hidden {
+            background: repeating-linear-gradient(135deg, #213743, #213743 10px, #1a2c38 10px, #1a2c38 20px);
+            border: 2px solid #213743;
+            color: transparent;
+        }
+
+        .card-top { align-self: flex-start; }
+        .card-center { align-self: center; font-size: 30px; }
+        .card-bottom { align-self: flex-end; transform: rotate(180deg); }
+
+        /* Contrôles */
+        .bet-controls, .action-controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        input[type="number"] {
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid var(--bg-panel-light);
+            background-color: var(--bg-base);
+            color: white;
+            font-size: 16px;
+            width: 100px;
+            text-align: center;
+        }
+
+        button {
+            padding: 12px 24px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            border: none;
+            border-radius: 6px;
+            transition: all 0.2s;
+            text-transform: uppercase;
+        }
+
+        button:disabled { opacity: 0.3; cursor: not-allowed; }
+        
+        .btn-deal { background-color: var(--accent-blue); color: white; }
+        .btn-deal:hover:not(:disabled) { background-color: var(--accent-hover); }
+        
+        .btn-action { background-color: var(--bg-panel-light); color: white; }
+        .btn-action:hover:not(:disabled) { background-color: #2c4756; }
+
+        .btn-fold { background-color: #c0392b; color: white; }
+        .btn-fold:hover:not(:disabled) { background-color: #a53125; }
+
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div class="title">TEXAS <span>HOLD'EM</span></div>
+        <div class="balance">Solde: $<span><span id="balance">1000.00</span></span></div>
+    </div>
+
+    <div class="game-area">
+        <div class="info-bar" id="message">Placez l'Ante (Mise de départ) pour jouer</div>
+        
+        <div class="bet-controls" id="pre-game-controls">
+            <span style="color: var(--text-muted); font-weight: bold; line-height: 40px;">ANTE :</span>
+            <input type="number" id="ante-amount" value="10" min="5" step="5">
+            <button class="btn-deal" id="btn-start" onclick="startGame()">Nouvelle Main</button>
+        </div>
+
+        <div class="table-section">
+            <div class="hand-wrapper">
+                <div class="score-display">Adversaire (IA)</div>
+                <div class="cards" id="dealer-cards"></div>
+            </div>
+
+            <div class="community-area">
+                <div class="pot-display">POT: $<span id="pot-amount">0</span></div>
+                <div class="cards" id="community-cards"></div>
+            </div>
+
+            <div class="hand-wrapper">
+                <div class="score-display">Votre Main <span id="player-hand-desc" style="color: var(--accent-blue)"></span></div>
+                <div class="cards" id="player-cards"></div>
+            </div>
+        </div>
+
+        <div class="action-controls" id="in-game-controls" style="display: none;">
+            <button class="btn-fold" id="btn-fold" onclick="playerAction('fold')">Se Coucher</button>
+            <button class="btn-action" id="btn-check" onclick="playerAction('check')">Check / Suivre</button>
+            <input type="number" id="raise-amount" value="20" min="10" step="10" style="width: 80px;">
+            <button class="btn-action" id="btn-raise" onclick="playerAction('raise')">Miser / Relancer</button>
+        </div>
+    </div>
+
+    <script>
+        // Variables globales
+        let deck = [];
+        let playerHand = [];
+        let dealerHand = [];
+        let communityCards = [];
+        let balance = 1000;
+        let pot = 0;
+        let currentBetToMatch = 0; // Ce que le joueur doit payer pour suivre
+        let phase = 0; // 0: Pre-flop, 1: Flop, 2: Turn, 3: River, 4: Showdown
+
+        const suits = ['♠', '♥', '♦', '♣'];
+        const values = ['2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K', 'A'];
+
+        // Initialisation de la partie
+        function startGame() {
+            const ante = parseFloat(document.getElementById('ante-amount').value);
+            if (isNaN(ante) || ante > balance || ante <= 0) { alert("Mise invalide"); return; }
+
+            balance -= ante; // Le joueur paie l'ante
+            pot = ante * 2;  // L'IA paie l'ante aussi pour simplifier
+            updateBalance();
+            updatePot();
+
+            createDeck();
+            playerHand = [deck.pop(), deck.pop()];
+            dealerHand = [deck.pop(), deck.pop()];
+            communityCards = [];
+            phase = 0;
+            currentBetToMatch = 0;
+
+            document.getElementById('pre-game-controls').style.display = 'none';
+            document.getElementById('in-game-controls').style.display = 'flex';
+            
+            renderTable();
+            setMessage("Action à vous : Pre-Flop");
+            evaluatePlayerHand();
+        }
+
+        function createDeck() {
+            deck = [];
+            for (let s of suits) {
+                for (let i = 0; i < values.length; i++) {
+                    // Poids de 2 à 14 (As)
+                    deck.push({ value: values[i], suit: s, weight: i + 2 });
+                }
+            }
+            deck.sort(() => Math.random() - 0.5);
+        }
+
+        // --- AFFICHAGE ---
+        function updateBalance() { document.getElementById('balance').innerText = balance.toFixed(2); }
+        function updatePot() { document.getElementById('pot-amount').innerText = pot.toFixed(2); }
+        function setMessage(msg) { document.getElementById('message').innerText = msg; }
+
+        function renderCard(card, hidden = false) {
+            if (hidden) return `<div class="card hidden"></div>`;
+            const colorClass = (card.suit === '♥' || card.suit === '♦') ? 'red' : 'black';
+            return `
+                <div class="card ${colorClass}">
+                    <div class="card-top">${card.value}${card.suit}</div>
+                    <div class="card-center">${card.suit}</div>
+                    <div class="card-bottom">${card.value}${card.suit}</div>
+                </div>
+            `;
+        }
+
+        function renderTable(showDealer = false) {
+            document.getElementById('player-cards').innerHTML = playerHand.map(c => renderCard(c)).join('');
+            document.getElementById('dealer-cards').innerHTML = dealerHand.map(c => renderCard(c, !showDealer)).join('');
+            
+            // Remplir les cartes communes vides pour le visuel
+            let commHtml = communityCards.map(c => renderCard(c)).join('');
+            for(let i = communityCards.length; i < 5; i++) {
+                commHtml += `<div class="card" style="border: 2px dashed rgba(255,255,255,0.2); background: transparent; box-shadow: none;"></div>`;
+            }
+            document.getElementById('community-cards').innerHTML = commHtml;
+        }
+
+        // --- LOGIQUE DE JEU ET IA ---
+        function playerAction(action) {
+            if (action === 'fold') {
+                endHand("Vous vous êtes couché. L'IA gagne le pot.", "lose");
+                return;
+            }
+            
+            if (action === 'check') {
+                if (currentBetToMatch > 0) {
+                    if (balance < currentBetToMatch) { alert("Fonds insuffisants"); return; }
+                    balance -= currentBetToMatch;
+                    pot += currentBetToMatch;
+                }
+            }
+
+            if (action === 'raise') {
+                let raiseAmt = parseFloat(document.getElementById('raise-amount').value);
+                if (isNaN(raiseAmt) || raiseAmt > balance) { alert("Montant invalide"); return; }
+                
+                balance -= raiseAmt;
+                pot += raiseAmt;
+                
+                // Décision basique de l'IA (Si le joueur relance, l'IA suit 70% du temps pour simplifier)
+                if (Math.random() > 0.7 && phase > 0) {
+                    endHand("L'IA se couche face à votre relance. Vous gagnez !", "win");
+                    return;
+                } else {
+                    pot += raiseAmt; // L'IA suit
+                    setMessage("L'IA a suivi votre mise.");
+                }
+            }
+
+            updateBalance();
+            updatePot();
+            currentBetToMatch = 0;
+            nextPhase();
+        }
+
+        function nextPhase() {
+            phase++;
+            if (phase === 1) {
+                // Flop
+                deck.pop(); // Burn card
+                communityCards.push(deck.pop(), deck.pop(), deck.pop());
+                setMessage("Flop. À vous de jouer.");
+            } else if (phase === 2) {
+                // Turn
+                deck.pop();
+                communityCards.push(deck.pop());
+                setMessage("Turn. À vous de jouer.");
+            } else if (phase === 3) {
+                // River
+                deck.pop();
+                communityCards.push(deck.pop());
+                setMessage("River. Dernière chance de miser.");
+            } else if (phase === 4) {
+                // Showdown
+                showdown();
+                return;
+            }
+            renderTable();
+            evaluatePlayerHand();
+        }
+
+        // --- EVALUATEUR DE MAIN (Simplifié) ---
+        // Trouve la meilleure combinaison parmi les cartes fournies
+        function getHandRank(cards) {
+            if (cards.length < 5) return { rank: 0, name: "Hauteur", val: 0 };
+            
+            let weights = cards.map(c => c.weight).sort((a, b) => b - a);
+            let suitsCount = {};
+            let valueCount = {};
+            
+            cards.forEach(c => {
+                suitsCount[c.suit] = (suitsCount[c.suit] || 0) + 1;
+                valueCount[c.weight] = (valueCount[c.weight] || 0) + 1;
+            });
+
+            let isFlush = Object.values(suitsCount).some(count => count >= 5);
+            
+            // Compter les paires, brelans, etc.
+            let counts = Object.values(valueCount).sort((a, b) => b - a);
+            let is4OfAKind = counts[0] === 4;
+            let isFullHouse = counts[0] === 3 && counts[1] >= 2;
+            let is3OfAKind = counts[0] === 3;
+            let isTwoPair = counts[0] === 2 && counts[1] === 2;
+            let isPair = counts[0] === 2;
+
+            // Logique de classement simplifiée pour tenir dans le fichier
+            if (isFlush) return { rank: 6, name: "Couleur (Flush)", val: weights[0] };
+            if (is4OfAKind) return { rank: 8, name: "Carré", val: weights[0] };
+            if (isFullHouse) return { rank: 7, name: "Full House", val: weights[0] };
+            if (is3OfAKind) return { rank: 4, name: "Brelan", val: weights[0] };
+            if (isTwoPair) return { rank: 3, name: "Double Paire", val: weights[0] };
+            if (isPair) return { rank: 2, name: "Paire", val: weights[0] };
+            
+            return { rank: 1, name: "Hauteur", val: weights[0] };
+        }
+
+        function evaluatePlayerHand() {
+            let allCards = [...playerHand, ...communityCards];
+            let evaluation = getHandRank(allCards);
+            if (allCards.length >= 5) {
+                document.getElementById('player-hand-desc').innerText = `(${evaluation.name})`;
+            } else {
+                document.getElementById('player-hand-desc').innerText = "";
+            }
+        }
+
+        function showdown() {
+            renderTable(true); // Révèle les cartes IA
+            
+            let pEval = getHandRank([...playerHand, ...communityCards]);
+            let dEval = getHandRank([...dealerHand, ...communityCards]);
+
+            let resultMsg = "";
+            let status = "";
+
+            // Comparaison basique (Rank, puis plus haute carte de la combin)
+            if (pEval.rank > dEval.rank || (pEval.rank === dEval.rank && pEval.val > dEval.val)) {
+                resultMsg = `Vous gagnez avec ${pEval.name} !`;
+                status = "win";
+            } else if (pEval.rank < dEval.rank || (pEval.rank === dEval.rank && pEval.val < dEval.val)) {
+                resultMsg = `L'IA gagne avec ${dEval.name}.`;
+                status = "lose";
+            } else {
+                resultMsg = "Égalité ! Partage du pot.";
+                status = "push";
+            }
+
+            endHand(resultMsg, status);
+        }
+
+        function endHand(msg, status) {
+            document.getElementById('in-game-controls').style.display = 'none';
+            document.getElementById('pre-game-controls').style.display = 'flex';
+            
+            if (status === "win") {
+                balance += pot;
+                setMessage(msg, "var(--accent-green)");
+            } else if (status === "lose") {
+                setMessage(msg, "var(--danger)");
+            } else if (status === "push") {
+                balance += pot / 2;
+                setMessage(msg, "var(--warning)");
+            }
+            
+            pot = 0;
+            updateBalance();
+            updatePot();
+
+            if (balance <= 0) {
+                setTimeout(() => {
+                    alert("Plus de fonds ! On vous recrédite 1000$.");
+                    balance = 1000;
+                    updateBalance();
+                }, 1500);
+            }
+        }
+    </script>
+</body>
+</html>

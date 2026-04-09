@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VegasX — Casino Virtuel</title>
+<link rel="stylesheet" href="/css/main.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- AUTH SCREEN -->
+<div id="auth-screen" class="screen active">
+  <div class="auth-bg"></div>
+  <div class="auth-card">
+    <div class="auth-logo">VX</div>
+    <h1>VegasX</h1>
+    <p class="auth-sub">Casino Virtuel Multijoueur</p>
+
+    <div class="auth-tabs">
+      <button class="tab-btn active" onclick="switchTab('login')">Connexion</button>
+      <button class="tab-btn" onclick="switchTab('register')">Inscription</button>
+    </div>
+
+    <div id="login-form">
+      <input type="email" id="l-email" placeholder="Email" autocomplete="email">
+      <input type="password" id="l-pass" placeholder="Mot de passe" autocomplete="current-password">
+      <button class="btn-primary" onclick="doLogin()">Se connecter</button>
+    </div>
+
+    <div id="register-form" class="hidden">
+      <input type="text" id="r-user" placeholder="Pseudo (3-20 caractères)" maxlength="20">
+      <input type="email" id="r-email" placeholder="Email">
+      <input type="password" id="r-pass" placeholder="Mot de passe (6 min)">
+      <button class="btn-primary" onclick="doRegister()">Créer mon compte</button>
+    </div>
+
+    <p class="auth-err" id="auth-err"></p>
+    <p class="auth-note">10 000 € virtuels offerts à l'inscription !</p>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="app-screen" class="screen">
+
+  <!-- SIDEBAR -->
+  <nav class="sidebar">
+    <div class="logo-sidebar">VX</div>
+    <div class="nav-section-label">Multijoueur</div>
+    <a class="nav-item" onclick="goTo('blackjack')" id="nav-blackjack">
+      <span class="nav-icon">♠</span><span>Blackjack</span>
+    </a>
+    <a class="nav-item" onclick="goTo('roulette')" id="nav-roulette">
+      <span class="nav-icon">⚫</span><span>Roulette</span>
+    </a>
+    <div class="nav-section-label">Solo</div>
+    <a class="nav-item" onclick="goTo('mines')" id="nav-mines">
+      <span class="nav-icon">💣</span><span>Mines</span>
+    </a>
+    <a class="nav-item" onclick="goTo('slots')" id="nav-slots">
+      <span class="nav-icon">🎰</span><span>Slots</span>
+    </a>
+    <a class="nav-item" onclick="goTo('plinko')" id="nav-plinko">
+      <span class="nav-icon">⬇</span><span>Plinko</span>
+    </a>
+    <a class="nav-item" onclick="goTo('dice')" id="nav-dice">
+      <span class="nav-icon">🎲</span><span>Dice</span>
+    </a>
+    <div class="sidebar-bottom">
+      <a class="nav-item" onclick="goTo('profile')" id="nav-profile">
+        <span class="nav-icon">👤</span><span>Profil</span>
+      </a>
+      <a class="nav-item logout-btn" onclick="logout()">
+        <span class="nav-icon">⬅</span><span>Déconnexion</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div class="topbar-left">
+      <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+      <span class="page-title" id="page-title">Lobby</span>
+    </div>
+    <div class="topbar-right">
+      <div class="balance-display">
+        <span class="balance-label">Solde</span>
+        <span class="balance-val" id="balance-display">—</span>
+      </div>
+      <span class="username-display" id="username-display">—</span>
+    </div>
+  </div>
+
+  <!-- PAGES -->
+  <main class="main-content">
+
+    <!-- LOBBY -->
+    <div id="page-lobby" class="page active">
+      <div class="lobby-grid">
+        <div class="game-card" onclick="goTo('blackjack')">
+          <div class="game-card-icon">♠♥</div>
+          <div class="game-card-name">Blackjack</div>
+          <div class="game-card-desc">Multijoueur · Split · Double</div>
+          <div class="game-card-badge live">LIVE</div>
+        </div>
+        <div class="game-card" onclick="goTo('roulette')">
+          <div class="game-card-icon">🔴</div>
+          <div class="game-card-name">Roulette</div>
+          <div class="game-card-desc">Européenne · Multijoueur</div>
+          <div class="game-card-badge live">LIVE</div>
+        </div>
+        <div class="game-card" onclick="goTo('mines')">
+          <div class="game-card-icon">💣</div>
+          <div class="game-card-name">Mines</div>
+          <div class="game-card-desc">Style Minesweeper · Cashout</div>
+          <div class="game-card-badge">SOLO</div>
+        </div>
+        <div class="game-card" onclick="goTo('slots')">
+          <div class="game-card-icon">🎰</div>
+          <div class="game-card-name">Slots</div>
+          <div class="game-card-desc">3 rouleaux · Jackpot ×50</div>
+          <div class="game-card-badge">SOLO</div>
+        </div>
+        <div class="game-card" onclick="goTo('plinko')">
+          <div class="game-card-icon">⬇</div>
+          <div class="game-card-name">Plinko</div>
+          <div class="game-card-desc">16 rangées · 3 niveaux</div>
+          <div class="game-card-badge">SOLO</div>
+        </div>
+        <div class="game-card" onclick="goTo('dice')">
+          <div class="game-card-icon">🎲</div>
+          <div class="game-card-name">Dice</div>
+          <div class="game-card-desc">Over/Under · Multiplicateur</div>
+          <div class="game-card-badge">SOLO</div>
+        </div>
+      </div>
+      <div class="leaderboard-section">
+        <h2>🏆 Classement</h2>
+        <div id="leaderboard-list"></div>
+      </div>
+    </div>
+
+    <div id="page-blackjack" class="page"><div id="bj-root"></div></div>
+    <div id="page-roulette" class="page"><div id="rl-root"></div></div>
+    <div id="page-mines" class="page"><div id="mn-root"></div></div>
+    <div id="page-slots" class="page"><div id="sl-root"></div></div>
+    <div id="page-plinko" class="page"><div id="pk-root"></div></div>
+    <div id="page-dice" class="page"><div id="dc-root"></div></div>
+    <div id="page-profile" class="page"><div id="pf-root"></div></div>
+
+  </main>
+</div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="/js/sound.js"></script>
+<script src="/js/confetti.js"></script>
+<script src="/js/app.js"></script>
+<script src="/js/games/blackjack.js"></script>
+<script src="/js/games/roulette.js"></script>
+<script src="/js/games/mines.js"></script>
+<script src="/js/games/slots.js"></script>
+<script src="/js/games/plinko.js"></script>
+<script src="/js/games/dice.js"></script>
+<script src="/js/games/profile.js"></script>
+</body>
+</html>
